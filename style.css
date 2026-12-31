@@ -137,3 +137,93 @@ tbody tr:hover {
 }
 .anh {
   text-align: center; margin: 16px 0;}
+/* ===== Nút bấm hiện đại (dùng chung cho mọi trang) ===== */
+.btn-group {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.14);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0b3c6f, #1d5fa7);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #082f57, #164d88);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+}
+
+.btn-secondary {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0;
+}
+
+/* ===== Lưới 2 cột cho phần Tóm tắt kiến thức Lab 2 ===== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.summary-box {
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0b3c6f;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.summary-box h3 {
+  margin: 0 0 10px 0;
+  color: #0b3c6f;
+  font-size: 1.05rem;
+}
+
+.summary-box ul {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+
+.summary-box li + li {
+  margin-top: 6px;
+}
