@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khu vực nội bộ (/admin) – Cloud Security Lab 2</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">Đã xác thực thành công (Authenticated &amp; Authorized)</span>
+      <h1>Khu vực nội bộ – Lab Tuần 2 (IAM &amp; Zero Trust)</h1>
+      <p class="subtitle">Bạn đã vượt qua lớp kiểm soát truy cập (Cloudflare Pages Middleware + GitHub OAuth + JWT)</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Trạng thái truy cập thành công</h2>
+      <ul>
+        <li><strong>Authentication (Xác thực):</strong> Đã đăng nhập thành công qua GitHub OAuth và được cấp JWT Cookie (<code>cf_lab_session</code> có cờ <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>).</li>
+        <li><strong>Authorization (Phân quyền):</strong> Tài khoản GitHub của bạn nằm trong danh sách cho phép (<code>ALLOWED_USERS</code>) trên Cloudflare Environment Variables.</li>
+      </ul>
+      <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="/api/logout" style="background:#b91c1c;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;">Đăng xuất (Xóa phiên JWT)</a>
+        <a href="/" style="background:#e2e8f0;color:#1e293b;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;">Quay lại trang chủ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Lê Nguyễn Thanh Phước – MSSV: 23004278 | An toàn Điện toán Đám mây</p>
+  </footer>
+</body>
+</html>
