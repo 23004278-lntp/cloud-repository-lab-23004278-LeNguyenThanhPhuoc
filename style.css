@@ -227,3 +227,10 @@ tbody tr:hover {
 .summary-box li + li {
   margin-top: 6px;
 }
+.page-offset {
+  margin-top: 60px;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
