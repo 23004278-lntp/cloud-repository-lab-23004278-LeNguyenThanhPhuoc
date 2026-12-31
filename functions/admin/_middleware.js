@@ -1,3 +1,35 @@
+const SECURITY_HEADERS = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(), microphone=(), camera=()",
+  "Content-Security-Policy": "default-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://upload.wikimedia.org data:; connect-src 'self' https://cdnjs.cloudflare.com; script-src 'self'; frame-ancestors 'none';",
+  "Cache-Control": "no-store, no-cache, must-revalidate",
+};
+
+function withSecurityHeaders(response) {
+  const newHeaders = new Headers(response.headers);
+  for (const [key, value] of Object.entries(SECURITY_HEADERS)) {
+    newHeaders.set(key, value);
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: newHeaders,
+  });
+}
+
+function redirectWithSecurity(location) {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: location,
+      ...SECURITY_HEADERS,
+    },
+  });
+}
+
 function getCookie(cookieHeader, name) {
   if (!cookieHeader) return null;
   const parts = cookieHeader.split(";");
@@ -63,12 +95,12 @@ export async function onRequest(context) {
 
   const token = getCookie(request.headers.get("Cookie"), "cf_lab_session");
   if (!token) {
-    return Response.redirect(`${url.origin}/login.html?reason=unauthenticated`, 302);
+    return redirectWithSecurity(`${url.origin}/login.html?reason=unauthenticated`);
   }
 
   const payload = await verifyJwtHS256(token, env.SESSION_SECRET);
   if (!payload || !payload.username) {
-    return Response.redirect(`${url.origin}/login.html?reason=invalid_token`, 302);
+    return redirectWithSecurity(`${url.origin}/login.html?reason=invalid_token`);
   }
 
   const allowedList = (env.ALLOWED_USERS || "")
@@ -85,12 +117,13 @@ export async function onRequest(context) {
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <main class="container" style="margin-top:60px;">
+  <main class="container page-offset">
     <section class="card">
       <h1>403 – Truy cập bị từ chối (Forbidden)</h1>
       <p>Tài khoản GitHub <strong>${payload.username}</strong> đã xác thực thành công nhưng không nằm trong danh sách <code>ALLOWED_USERS</code>.</p>
-      <div style="margin-top:16px;">
-        <a href="/api/logout">Đăng xuất</a> | <a href="/">Quay lại trang chủ</a>
+      <div class="btn-group mt-16">
+        <a href="/api/logout" class="btn btn-danger">Đăng xuất</a>
+        <a href="/" class="btn btn-secondary">Quay lại trang chủ</a>
       </div>
     </section>
   </main>
@@ -101,9 +134,13 @@ export async function onRequest(context) {
 </html>`;
     return new Response(html, {
       status: 403,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
+      headers: {
+        "Content-Type": "text/html; charset=utf-8",
+        ...SECURITY_HEADERS,
+      },
     });
   }
 
-  return await next();
+  const response = await next();
+  return withSecurityHeaders(response);
 }
